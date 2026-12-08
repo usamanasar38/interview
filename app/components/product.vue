@@ -10,6 +10,9 @@
       >
     </h2>
     <p>{{ props.product.description }}</p>
+    <p class="text-sm text-gray-500">
+      Price: {{ props.product.price }} | Rating: {{ props.product.rating }}
+    </p>
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="32"
