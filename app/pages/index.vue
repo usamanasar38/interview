@@ -1,5 +1,5 @@
 <template>
-  <main id="main" class="flex flex-col gap-4 md:gap-8">
+  <main id="main" class="flex px-4 md:px-8 flex-col gap-4 md:gap-8">
     <input type="text" placeholder="Search" v-model="searchQuery" />
 
     <div v-if="error">{{ error }}</div>
