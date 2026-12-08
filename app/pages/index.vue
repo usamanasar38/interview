@@ -18,9 +18,17 @@
 </template>
 
 <script setup lang="ts">
+import { refDebounced } from "@vueuse/core";
 import type { Root } from "@/types/products";
 const searchQuery = ref("");
-const { data } = await useAPI<Root>("/products?limit=10", {
-  query: {},
-});
+const searchQueryDebounced = refDebounced(searchQuery, 500);
+const { data, status, pending, error, refresh } = await useAPI<Root>(
+  () =>
+    searchQueryDebounced.value.length > 3
+      ? `/products/search`
+      : "/products?limit=10",
+  {
+    query: { q: searchQueryDebounced },
+  },
+);
 </script>
