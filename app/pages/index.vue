@@ -6,7 +6,10 @@
     <div v-else-if="status === 'pending'">Loading...</div>
     <div v-else>
       <div v-if="data.products.length === 0">no products found</div>
-      <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div
+        v-else
+        class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4"
+      >
         <Product
           v-for="product in data.products"
           :key="product.id"
